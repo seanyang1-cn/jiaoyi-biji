@@ -292,7 +292,11 @@ test("fictional demo snapshot parses and empty-account latest null is supported"
   assert.equal(parsed.dashboardMetrics.risk, Math.max(summary.MarkUSD! - summary.InitialStopUSD!, 0) * summary.NetQty! * 7.84)
   assert.equal(parsed.dashboardMetrics.stopNav, parsed.dashboardMetrics.latest! - parsed.dashboardMetrics.risk!)
   assert.equal(summary.PositionValueHKD, Math.abs(summary.NetQty!) * summary.MarkUSD! * 7.84)
+  assert.equal(summary.DownsideHKD, Math.max(summary.MarkUSD! - summary.InitialStopUSD!, 0) * summary.NetQty! * 7.84)
+  assert.equal(summary.UpsideHKD, Math.max(summary.TargetUSD! - summary.MarkUSD!, 0) * summary.NetQty! * 7.84)
   assert.equal(summary["CurrentR:R"], summary.UpsideHKD! / summary.DownsideHKD!)
+  const oneR = parsed.dashboardMetrics.stopNav! * 0.01
+  assert.ok(Math.abs(summary.RemainRiskR! - ((summary.EntryUSD! - summary.InitialStopUSD!) * summary.NetQty! * 7.84 / oneR)) < 1e-9)
   assert.deepEqual(parsed.dashboardMetrics.winRateWindows.map((window) => window.key), ["ytd", "threeMonths", "oneMonth"])
   assert.deepEqual(parsed.dashboardMetrics.winRateWindows[0].series.map((point) => point.value), [100, 50])
   assert.deepEqual(parsed.dashboardMetrics.winRateWindows[2].series.map((point) => point.value), [0])
