@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-11-17 12:00:00",
+  "kpi": [
+    10000,
+    1,
+    25,
+    -10
+  ],
+  "remainTotalR": 0.4,
+  "positions": [
+    [
+      "DEMOA",
+      "LONG",
+      10,
+      100,
+      102,
+      20,
+      "2026-11-15",
+      0.2
+    ]
+  ],
+  "positionGroups": [
+    {
+      "groupKey": "DEMOA",
+      "summary": {
+        "Symbol": "DEMOA",
+        "Theme": "demo",
+        "TradeType": "swing",
+        "Direction": "LONG",
+        "NetQty": 10,
+        "EntryUSD": 100,
+        "MarkUSD": 102,
+        "InitialStopUSD": 98,
+        "MovingStopUSD": null,
+        "TargetUSD": 110,
+        "CurrentR:R": 0.5,
+        "RemainRiskR": 0.5,
+        "DownsideHKD": 156.8,
+        "UpsideHKD": 784,
+        "PositionValueHKD": 7998.4,
+        "UnrealizedHKD": 156.8,
+        "Unrealized%": 0.02,
+        "RealizedHKD": 0,
+        "EpisodePnLHKD": 156.8,
+        "EntryDate": "2026-11-15",
+        "DaysOpen": 2,
+        "Notes": null,
+        "DataCheck": null
+      },
+      "details": [
+        {
+          "date": "2026-11-15",
+          "buySell": "BUY",
+          "action": "OPEN",
+          "time": "2026-11-15T10:00:00+08:00",
+          "qty": 10,
+          "price": 100,
+          "realizedHKD": 0,
+          "notes": null
+        }
+      ]
+    }
+  ],
+  "closed": [
+    [
+      "DEMOA",
+      "LONG",
+      50,
+      55,
+      1,
+      78.4,
+      "2026-11-01",
+      "2026-11-10",
+      9,
+      1,
+      "DEMOA-001"
+    ],
+    [
+      "DEMOA",
+      "SHORT",
+      40,
+      42,
+      -1,
+      -31.36,
+      "2026-11-10",
+      "2026-11-15",
+      5,
+      2,
+      "DEMOA-002"
+    ]
+  ],
+  "closedTimes": {
+    "DEMOA-001": {
+      "entry": "2026-11-01T10:00:00+08:00",
+      "exit": "2026-11-10T11:00:00+08:00"
+    },
+    "DEMOA-002": {
+      "entry": "2026-11-10T12:00:00+08:00",
+      "exit": "2026-11-15T13:00:00+08:00"
+    }
+  },
+  "closedInitialRisk": {
+    "DEMOA-001": 50,
+    "DEMOA-002": 50
+  },
+  "period": [
+    [
+      "指标",
+      "全部",
+      "近60天",
+      "近30天"
+    ],
+    [
+      "已平仓笔数",
+      2,
+      2,
+      1
+    ],
+    [
+      "盈利",
+      1,
+      1,
+      0
+    ],
+    [
+      "亏损",
+      1,
+      1,
+      1
+    ],
+    [
+      "账户净值",
+      10000,
+      10000,
+      10000
+    ]
+  ],
+  "dashboardMetrics": {
+    "stopNavLabel": "全部止损后净值 HKD",
+    "stopNav": 9500,
+    "latest": 10000,
+    "risk": 100,
+    "missing": [],
+    "crossed": [],
+    "wins": 1,
+    "losses": 1,
+    "flat": 0,
+    "points": [
+      10000,
+      10078.4,
+      10047.04
+    ],
+    "winRateWindows": [
+      {
+        "key": "ytd",
+        "label": "年内",
+        "startDate": "2026-01-01",
+        "endDate": "2026-11-15",
+        "wins": 1,
+        "losses": 1,
+        "flat": 0,
+        "points": [
+          78.4,
+          -31.36
+        ],
+        "series": [
+          {
+            "key": "DEMOA-001",
+            "date": "2026-11-10",
+            "order": 1,
+            "value": 78.4
+          },
+          {
+            "key": "DEMOA-002",
+            "date": "2026-11-15",
+            "order": 2,
+            "value": -31.36
+          }
+        ]
+      }
+    ]
+  }
+}

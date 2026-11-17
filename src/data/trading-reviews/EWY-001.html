@@ -1,0 +1,137 @@
+<!-- 1. 页头：h1 填标的；EpisodeKey 与 Excel、文件名、图片目录名保持一致。 -->
+      <header class="article-header">
+        <h1>EWY</h1>
+        <dl class="trade-meta">
+          <div class="meta-key">
+            <dt>EpisodeKey</dt>
+            <dd class="episode-key">EWY-001</dd>
+          </div>
+          <div>
+            <dt>方向</dt>
+            <dd>LONG（做多）</dd>
+          </div>
+          <div>
+            <dt>进场日期</dt>
+            <dd><time datetime="2026-10-20">2026-10-20</time><br><small class="muted">美东 10/20 晚间（首尔 10/21 开盘）进场</small></dd>
+          </div>
+          <div>
+            <dt>出场日期</dt>
+            <dd><time datetime="2026-10-22">2026-10-22</time></dd>
+          </div>
+          <div>
+            <dt>持仓天数</dt>
+            <dd>2 天</dd>
+          </div>
+        </dl>
+      </header>
+
+      <!-- 2. 盈亏：两个数值分别判断正负，各自添加 is-profit / is-loss / is-zero。
+           RealizedHKD：千分位、两位小数、HKD；R：RMultiple 值，两位小数、末尾 R（如 −0.58R）；1R = 开仓日净值开始价值 × 1%。
+           正数加 +，负数保留 −，零为 0.00；不在网页计算。 -->
+      <section class="article-section" aria-labelledby="pnl-title">
+        <h2 id="pnl-title">盈亏</h2>
+        <dl class="pnl-strip">
+          <div>
+            <dt>RealizedHKD</dt>
+            <dd class="amount is-loss">−267.80 HKD</dd>
+          </div>
+          <div>
+            <dt>R</dt>
+            <dd class="amount is-loss">−0.58R</dd>
+          </div>
+        </dl>
+        <p class="muted"><small>注：1R = 开仓日（2026-10-20）净值开始价值 1%（464.32 HKD）。</small></p>
+      </section>
+
+      <!-- 3. 图表 -->
+      <section class="article-section" aria-labelledby="chart-title">
+        <h2 id="chart-title">图表</h2>
+        <figure>
+          <a href="/images/trading-reviews/EWY-001/kospi-15m.png">
+            <img src="/images/trading-reviews/EWY-001/kospi-15m.png" width="2796" height="1290" alt="KOSPI 指数 15 分钟 K 线图，含 SMA 10/20/30/50/200，标注 5,767.68、5,627.34、6,139.23 水平线，十字光标位于 2026-10-21 08:30，时间范围约 10/16–10/27">
+          </a>
+          <figcaption>KOSPI 15 分钟图，2026-10-16 至 10-27</figcaption>
+        </figure>
+      </section>
+
+      <!-- 7. Elon 概括：保持独立，不与 Sean 正文混写。 -->
+      <section class="article-section" aria-labelledby="summary-title">
+        <h2 id="summary-title">Elon 概括</h2>
+        <div class="prose">
+          <p>这是一笔在左侧下跌中、用 15 分钟图博超跌反弹的短线多单，这样的单子空间本来就有限，它输在两处：入场和盈亏比。入场是 FOMO 追价：10/21 韩国开盘（美东 10/20 晚间）、KOSPI 刚冲破整固区间就买入，没有等当天回踩、再次突破的二次确认，而指数当天冲高后就回落了。盈亏比方面，目标是 10/20 画下的日线 10MA，但这条均线一直在往下走，目标跟着下移，按画线位置算的 3R 并不真实。以后算 R:R，要用入场时、以及持仓期间目标"将会在的位置"，不能用它画出来时的位置；目标是一条下行均线时，应该改用固定的水平阻力，或者把 Reward 打折，达不到 R:R 要求就放弃。</p>
+        </div>
+      </section>
+
+      <!-- 4. 技术分析：作者分开；窄屏按 Sean、Elon 的顺序阅读。 -->
+      <section class="article-section" aria-labelledby="analysis-title">
+        <h2 id="analysis-title">技术分析</h2>
+        <div class="analysis-grid">
+          <div class="prose">
+            <h3>Sean：主观看法</h3>
+            <p>当时 KOSPI 还处在左侧下跌阶段，这笔博的是很短 time frame 的超跌反弹，所以看的是 15 分钟图。</p>
+            <p>10 月 21 日亚洲时段韩国开盘（美东 10/20 晚间），KOSPI 向上突破整固区间，我判断是突破信号，于是追进去买入 EWY。</p>
+            <p>目标位设在 10 月 20 日画下的日线 10MA 阻力，按当时的位置估算，以为这笔交易有约 3 的 R:R。</p>
+            <p>但到了 21 日，日线 10MA 已经往下掉了，目标随之下移，实际的 R:R 并没有 3。</p>
+          </div>
+          <div class="prose">
+            <h3>Elon：客观读图要点</h3>
+            <ul>
+              <li>大背景：这是下跌趋势中的逆势短线反弹单。15 分钟图上，SMA50 和 SMA200 都在价格上方并向下倾斜，大级别仍是左侧下跌（指数从图左侧约 6,100 以上一路走低），所以这笔的预期本来就该是“空间有限、要快进快出”的超跌反弹。</li>
+              <li>整固区间：10/19–10/20 期间，KOSPI 在约 5,500–5,770 之间来回震荡，上沿大致对应绿线 5,767.68，红线 5,627.34 位于区间中部。区间之上，SMA200（15 分钟）和蓝线 6,139.23 一路压在上方。</li>
+              <li>10/21 韩国开盘（美东 10/20 晚间，即进场时点）的突破：指数跳空高开（当日开盘 5,666.34，前收 5,552.74），盘中冲过 5,767.68 上沿，最高到 5,816.43。但突破之后没有站稳，随后回落到区间内，收盘 5,735.66。十字光标所在的 08:30 那根 K 线：开 5,753.56、高 5,765.42、低 5,736.97、收 5,743.79。</li>
+              <li>均线排列与斜率：突破时 15 分钟图上的短期均线（10/20/30）刚从 10/20 的急跌中拐头，彼此缠绕，还没有形成多头排列；50 与 200 均线在价格上方，并且向下倾斜，整体是空头排列。这笔的目标是另画在日线上的 10MA 阻力（本图为 15 分钟图，不显示日线均线）。10/20 当天指数大跌 3.73%，日线 10MA 随之下移，所以到 10/21 进场时，作为目标的日线 10MA 本身就是一条向下的线。</li>
+              <li>后续走势：10/22 收跌 3.52%，10/23 早盘最低探到约 5,306（图中虚线 5,308.26），之后收回 5,550.30。10/26 再跌到 5,469.47，10/27 反弹 3.09%，收在 5,638.34（图中 KOSPI 标签 5,638.35），重新回到红线 5,627.34 附近。</li>
+              <li>3R 为什么不成立：在下跌趋势里做反弹，目标是一条正在下行的日线 10MA，而不是固定的水平阻力。下跌中每多一根日 K，这条均线就再往下移，目标价跟着下移，可赚的空间（Reward）越来越小，止损距离（Risk）却没有变。按 10/20 画线时的位置算出的 3R，在 10/21 入场时已经被高估了。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 市场背景：覆盖进出场时的大盘和板块；来源放本节末尾。
+           每项资料记录标题、发布日期（time datetime="YYYY-MM-DD"）及原文链接。
+           背景正文保存在本页，离线时仍能完整阅读。 -->
+      <section class="article-section" aria-labelledby="market-title">
+        <h2 id="market-title">当时市场状况</h2>
+        <p class="byline">Elon 整理</p>
+        <div class="prose">
+          <p><strong>背景：AI 投资担忧下的急跌。</strong>据韩联社报道，10/6 至 10/15 的七个交易日里，KOSPI 累计下跌约 21%，主要原因是市场担心 AI 基础设施投资过大。10/16、10/19 连涨两日后，10/20 又大跌 3.73%，收于 5,552.74。当天三星电子跌 2.98%，SK 海力士跌 4.23%；外资和机构净卖出，只有散户净买入。</p>
+          <p><strong>10/21（入场）：强反弹，触发 sidecar。</strong>美国 AI 服务器厂商 Super Micro 业绩好于预期，缓和了市场对 AI 投资的担忧，三星和海力士领涨。KOSPI 当日涨 3.29%，收于 5,735.66，盘中最高 5,816.43。KOSPI 200 期货涨幅超过 5%，韩国交易所在上午 11 点前启动买方 sidecar（暂停程序化买单 5 分钟），是两个月来首次。不过当天成交偏清淡，下跌家数（487）多于上涨家数（372）。外资净买入 6,599.6 亿韩元，散户和机构净卖出。</p>
+          <p><strong>10/22（出场）：获利了结，跌 3.52%。</strong>指数低开 1.14%，一度翻红到 5,740.28，随后跌幅迅速扩大，收于 5,533.77。三星电子跌 4.03%，SK 海力士跌 5.49%。当晚美股科技股大跌：Meta 计划发行无投票权新股为 AI 投资融资，并披露上市以来首次季度自由现金流为负，股价跌约 7%；纳斯达克跌 2.6%，费城半导体指数跌 6.72%，Micron 跌 6.26%。</p>
+          <p><strong>10/23–10/26：探底。</strong>10/23 KOSPI 低开 2.36%，盘中最多跌 4.1%，到 5,305.98。SK 海力士盘前宣布中止旗下 Solidigm 的美国上市计划，海力士收涨 4.42%，三星收涨 0.47%，KOSPI 最终收涨 0.3%，报 5,550.30。10/26 指数再跌 1.46%，收于 5,469.47，部分媒体称为约 7 个月低点；市场在等待科技财报和美联储利率决议。</p>
+          <p><strong>10/27：反弹。</strong>Anthropic 在美国 IPO 文件中披露收入强劲增长，AI 情绪回暖，同时油价回落。KOSPI 涨 3.09%，收于 5,638.34，再次触发买方 sidecar。三星电子涨 4.23%，SK 海力士涨 5.18%，外资和机构净买入。</p>
+          <p><strong>EWY 与汇率。</strong>EWY 收盘价：10/1 为 186.11 美元，10/20 为 153.99，10/21 为 156.88，10/22 为 149.06，10/26 为 152.72，10 月累计下跌约 17.94%。同期韩元走强：10/19 至 10/27，韩国进出口银行公布的美元兑韩元基准汇率连续 7 天下降，10/27 为 1,322.6，为当月最低，韩元升值对 EWY 的美元计价有一定支撑。另外，有报道称汇率跌破 1,330 引发了市场对出口企业第四季度业绩的担忧。</p>
+          <div class="sources">
+            <h3>资料来源</h3>
+            <ul>
+              <li>Yonhap — (2nd LD) Seoul stocks slide nearly 4 pct on AI jitters, unrest in France — <time datetime="2026-10-20">2026-10-20</time> — <a href="https://en.yna.co.kr/view/AEN20261020007152320">https://en.yna.co.kr/view/AEN20261020007152320</a></li>
+              <li>Yonhap Infomax — [Market Close] KOSPI Plunges Alone Among Asian Markets - Falls Below 5,500 — <time datetime="2026-10-20">2026-10-20</time> — <a href="https://en.infomaxai.com/news/articleView.html?idxno=144220">https://en.infomaxai.com/news/articleView.html?idxno=144220</a></li>
+              <li>Yonhap — (2nd LD) Seoul stocks rebound over 3 pct on eased AI spending woes — <time datetime="2026-10-21">2026-10-21</time> — <a href="https://en.yna.co.kr/view/AEN20261021007052320">https://en.yna.co.kr/view/AEN20261021007052320</a></li>
+              <li>WSJ — KOSPI Composite Index historical prices — <time datetime="2026-10-21">2026-10-21</time> — <a href="https://www.wsj.com/market-data/quotes/index/KR/180721/historical-prices">https://www.wsj.com/market-data/quotes/index/KR/180721/historical-prices</a></li>
+              <li>Yonhap — (2nd LD) Seoul stocks slide over 3 pct on profit-taking amid persistent AI woes — <time datetime="2026-10-22">2026-10-22</time> — <a href="https://en.yna.co.kr/view/AEN20261022008052320">https://en.yna.co.kr/view/AEN20261022008052320</a></li>
+              <li>Seoul Economic Daily — Chip Shares Slide as AI Spending Fears Outweigh Solidigm IPO Halt — <time datetime="2026-10-23">2026-10-23</time> — <a href="https://en.sedaily.com/finance/2026/10/23/chip-shares-slide-as-ai-spending-fears-outweigh-solidigm">https://en.sedaily.com/finance/2026/10/23/chip-shares-slide-as-ai-spending-fears-outweigh-solidigm</a></li>
+              <li>MarketWatch — Korean Stocks Hit Over Six-Month Low as AI Concerns Grow — <time datetime="2026-10-23">2026-10-23</time> — <a href="https://www.marketwatch.com/story/korean-stocks-hit-over-six-month-low-as-ai-concerns-grow-63add213">https://www.marketwatch.com/story/korean-stocks-hit-over-six-month-low-as-ai-concerns-grow-63add213</a></li>
+              <li>Yonhap — (2nd LD) Seoul stocks end tad higher on bargain hunting — <time datetime="2026-10-23">2026-10-23</time> — <a href="https://en.yna.co.kr/view/AEN20261023006452320">https://en.yna.co.kr/view/AEN20261023006452320</a></li>
+              <li>Newspim — [마감시황] '우울한 월요일' 코스피 5469선 후퇴…7개월 만 '최저' — <time datetime="2026-10-26">2026-10-26</time> — <a href="https://www.newspim.com/news/view/20261026000894">https://www.newspim.com/news/view/20261026000894</a></li>
+              <li>Yonhap — (2nd LD) Seoul shares surge 3 pct on renewed AI optimism, easing oil prices — <time datetime="2026-10-27">2026-10-27</time> — <a href="https://en.yna.co.kr/view/AEN20261027007652320">https://en.yna.co.kr/view/AEN20261027007652320</a></li>
+              <li>Exa market data — US:EWY raw closing price, 2026-10-01 to 2026-10-26 — <time datetime="2026-10-27">2026-10-27</time> — <a href="https://exa.ai/library/markets/stock/EWY?date=2026-10-27&amp;view=series&amp;from=2026-10-01">https://exa.ai/library/markets/stock/EWY?date=2026-10-27&amp;view=series&amp;from=2026-10-01</a></li>
+              <li>Siseboda — 2026년 10월 환율（韩国进出口银行基准汇率） — <time datetime="2026-10-27">2026-10-27</time> — <a href="https://siseboda.com/fx/trends/2026-10">https://siseboda.com/fx/trends/2026-10</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Sean 正文：以下是写作提示，可自由组织；错误原因不设固定标签。 -->
+      <section class="article-section" aria-labelledby="review-title">
+        <h2 id="review-title">Sean：复盘正文</h2>
+        <div class="prose">
+          <h3>当时的计划／想法</h3>
+          <p>当时还在左侧下跌，博的是很短 time frame 的超跌反弹，所以用的是 15 分钟图。10 月 21 日亚洲时段韩国开盘（美东 10/20 晚间），KOSPI 突破整固区间，我认为是反弹的买点。目标看 10 月 20 日画的日线 10MA 阻力，按当时估算，以为这笔有约 3 的 R:R。</p>
+          <h3>实际怎么做</h3>
+          <p>看到 KOSPI 突破，就直接冲进去买了 EWY，没有等确认。</p>
+          <h3>结果与感受</h3>
+          <p>21 号的日线 10MA 已经往下掉了，目标位跟着下移，R:R 并没有 3。这笔最终亏损平仓。</p>
+          <h3>错误／可改进点</h3>
+          <p>一、R:R 算错了：目标用的是 20 号画的日线 10MA 阻力，但 21 号日线 10MA 已经下移，按旧位置算出的 3R 并不成立。</p>
+          <p>二、买点有点 FOMO：没有等当天回调再突破的二次确认，就追进去了。</p>
+        </div>
+      </section>

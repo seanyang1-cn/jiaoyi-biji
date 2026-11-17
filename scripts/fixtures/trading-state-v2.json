@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 2,
+  "exportedAt": "2026-11-17 12:00:00",
+  "kpi": [
+    10000,
+    1,
+    25,
+    -10
+  ],
+  "remainTotalR": 0.4,
+  "positions": [
+    [
+      "DEMOA",
+      "LONG",
+      10,
+      100,
+      102,
+      20,
+      "2026-11-15",
+      0.2
+    ]
+  ],
+  "positionGroups": [
+    {
+      "groupKey": "DEMOA",
+      "summary": {
+        "Symbol": "DEMOA",
+        "Theme": "demo",
+        "TradeType": "swing",
+        "Direction": "LONG",
+        "NetQty": 10,
+        "EntryUSD": 100,
+        "MarkUSD": 102,
+        "InitialStopUSD": 98,
+        "MovingStopUSD": null,
+        "TargetUSD": 110,
+        "CurrentR:R": 0.5,
+        "RemainRiskR": 0.5,
+        "DownsideHKD": 156.8,
+        "UpsideHKD": 784,
+        "PositionValueHKD": 7998.4,
+        "UnrealizedHKD": 156.8,
+        "Unrealized%": 0.02,
+        "RealizedHKD": 0,
+        "EpisodePnLHKD": 156.8,
+        "EntryDate": "2026-11-15",
+        "DaysOpen": 2,
+        "Notes": null,
+        "DataCheck": null
+      },
+      "details": [
+        {
+          "date": "2026-11-15",
+          "buySell": "BUY",
+          "action": "OPEN",
+          "time": "2026-11-15T10:00:00+08:00",
+          "qty": 10,
+          "price": 100,
+          "realizedHKD": 0,
+          "notes": null
+        }
+      ]
+    }
+  ],
+  "closed": [
+    [
+      "DEMOA",
+      "LONG",
+      50,
+      55,
+      1,
+      78.4,
+      "2026-11-01",
+      "2026-11-10",
+      9,
+      1,
+      "DEMOA-001"
+    ],
+    [
+      "DEMOA",
+      "SHORT",
+      40,
+      42,
+      -1,
+      -31.36,
+      "2026-11-10",
+      "2026-11-15",
+      5,
+      2,
+      "DEMOA-002"
+    ]
+  ],
+  "closedTimes": {
+    "DEMOA-001": {
+      "entry": "2026-11-01T10:00:00+08:00",
+      "exit": "2026-11-10T11:00:00+08:00"
+    },
+    "DEMOA-002": {
+      "entry": "2026-11-10T12:00:00+08:00",
+      "exit": "2026-11-15T13:00:00+08:00"
+    }
+  },
+  "closedInitialRisk": {
+    "DEMOA-001": 50,
+    "DEMOA-002": 50
+  },
+  "period": [
+    [
+      "指标",
+      "全部",
+      "近60天",
+      "近30天"
+    ],
+    [
+      "已平仓笔数",
+      2,
+      2,
+      1
+    ],
+    [
+      "盈利",
+      1,
+      1,
+      0
+    ],
+    [
+      "亏损",
+      1,
+      1,
+      1
+    ],
+    [
+      "账户净值",
+      10000,
+      10000,
+      10000
+    ]
+  ],
+  "dashboardMetrics": {
+    "stopNavLabel": "全部止损后净值 HKD",
+    "stopNav": 9500,
+    "latest": 10000,
+    "risk": 100,
+    "missing": [],
+    "crossed": [],
+    "wins": 1,
+    "losses": 1,
+    "flat": 0,
+    "points": [
+      10000,
+      10078.4,
+      10047.04
+    ],
+    "winRateWindows": [
+      {
+        "key": "ytd",
+        "label": "年内",
+        "startDate": "2026-01-01",
+        "endDate": "2026-11-15",
+        "wins": 1,
+        "losses": 1,
+        "flat": 0,
+        "points": [
+          78.4,
+          -31.36
+        ],
+        "series": [
+          {
+            "key": "DEMOA-001",
+            "date": "2026-11-10",
+            "order": 1,
+            "value": 78.4
+          },
+          {
+            "key": "DEMOA-002",
+            "date": "2026-11-15",
+            "order": 2,
+            "value": -31.36
+          }
+        ]
+      }
+    ]
+  },
+  "revision": 7,
+  "editors": [
+    {
+      "symbol": "DEMOA",
+      "groupKey": "DEMOA",
+      "initialStop": {
+        "value": 98,
+        "source": "demo"
+      },
+      "movingStop": {
+        "value": null
+      },
+      "target": {
+        "value": 110
+      },
+      "theme": {
+        "value": "demo"
+      },
+      "tradetype": {
+        "value": "swing"
+      },
+      "notes": {
+        "value": null
+      }
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "P-TEST",
+      "symbol": "DEMOA",
+      "theme": "demo",
+      "tradetype": "swing",
+      "direction": "LONG",
+      "entry_usd": 100,
+      "initial_stop": 90,
+      "target_usd": 120,
+      "rr": 2,
+      "risk_units": 1,
+      "risk_per_share": 10,
+      "suggested_qty": 22.9,
+      "position_value": 2290,
+      "max_loss": 893.1,
+      "max_gain": 1786.2,
+      "status": "ACTIVE",
+      "episode_key": null,
+      "notes": null,
+      "created_at": "2026-11-17T00:00:00Z",
+      "updated_at": "2026-11-17T00:00:00Z",
+      "fx_rate": 7.84,
+      "history": [
+        {
+          "at": "2026-11-17T00:00:00Z",
+          "change": {
+            "suggested_qty": 22.9,
+            "max_loss": 893.1
+          },
+          "by": "demo"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "DEMOA": {
+      "symbol": "DEMOA",
+      "initial_stop": 98,
+      "moving_stop": null,
+      "target_usd": 110,
+      "tradetype": "swing",
+      "theme": "demo",
+      "notes": null
+    }
+  },
+  "riskRatio": 0.01,
+  "oneR": 100,
+  "changed": true
+}

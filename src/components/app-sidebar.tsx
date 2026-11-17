@@ -22,11 +22,27 @@ import {
   getNav,
   isNavItemActive,
   searchNotes,
+  type NavGroup,
   type NavItem,
 } from "@/data/notes"
 
 const menuButtonClassName =
   "h-auto min-h-8 items-start whitespace-normal py-1.5 leading-[1.35] [&>span:last-child]:overflow-visible [&>span:last-child]:whitespace-normal [&>span:last-child]:text-clip"
+
+const tradingGroup: NavGroup = {
+  title: "我的交易",
+  items: [
+    { title: "交易概览", path: "/trading", id: "trading-overview" },
+    { title: "个人复盘", path: "/trading/reviews", id: "trading-reviews" },
+  ],
+}
+
+function isTradingItemActive(path: string, pathname: string) {
+  if (path === "/trading/reviews") {
+    return pathname === path || pathname.startsWith(`${path}/`)
+  }
+  return pathname === path
+}
 
 function SidebarNavLink({
   item,
@@ -57,18 +73,20 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   const q = query.trim().toLowerCase()
   const activeMonth = getMonthByPath(pathname)
 
-  const groups = q
+  const searchResults = q ? searchNotes(query) : []
+  const noteGroups: NavGroup[] = q
     ? [
         {
           title: "搜索结果",
-          items: searchNotes(query).map((note) => ({
+          items: searchResults.map((note) => ({
             title: note.title,
             path: note.path,
             id: note.path,
           })),
         },
-      ].filter((group) => group.items.length > 0)
+      ]
     : getNav(activeMonth)
+  const groups = [...noteGroups, tradingGroup]
 
   return (
     <Sidebar {...props}>
@@ -77,34 +95,32 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         <SearchForm />
       </SidebarHeader>
       <SidebarContent>
-        {groups.length === 0 ? (
-          <SidebarGroup>
-            <SidebarGroupLabel>搜索结果</SidebarGroupLabel>
+        {groups.map((group) => (
+          <SidebarGroup key={group.title}>
+            <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
             <SidebarGroupContent>
-              <p className="px-2 py-1.5 text-sm text-sidebar-foreground/70">
-                没有匹配的笔记
-              </p>
+              {group.items.length === 0 ? (
+                <p className="px-2 py-1.5 text-sm text-sidebar-foreground/70">
+                  没有匹配的笔记
+                </p>
+              ) : (
+                <SidebarMenu>
+                  {group.items.map((item) => {
+                    const isActive =
+                      group.title === "我的交易"
+                        ? isTradingItemActive(item.path, pathname)
+                        : isNavItemActive(item, pathname, group.title)
+                    return (
+                      <SidebarMenuItem key={item.id}>
+                        <SidebarNavLink item={item} isActive={isActive} />
+                      </SidebarMenuItem>
+                    )
+                  })}
+                </SidebarMenu>
+              )}
             </SidebarGroupContent>
           </SidebarGroup>
-        ) : (
-          groups.map((group) => (
-            <SidebarGroup key={group.title}>
-              <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {group.items.map((item) => (
-                    <SidebarMenuItem key={item.id}>
-                      <SidebarNavLink
-                        item={item}
-                        isActive={isNavItemActive(item, pathname, group.title)}
-                      />
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          ))
-        )}
+        ))}
       </SidebarContent>
       <SidebarRail />
     </Sidebar>
