@@ -283,6 +283,24 @@ test("fictional demo snapshot parses and empty-account latest null is supported"
   assert.equal(parsed.closed.length, 2)
   assert.equal(parsed.positions.length, 1)
   assert.equal(parsed.positionGroups?.[0]?.summary.Symbol, "DEMOA")
+  assert.equal(parsed.positions[0][5], 156.8)
+  assert.equal(parsed.positions[0][7], 2)
+  const summary = parsed.positionGroups![0].summary
+  const totalRealized = parsed.closed.reduce((sum, row) => sum + (row[5] ?? 0), 0)
+  assert.deepEqual(parsed.kpi.slice(0, 3), [10000, 1, summary.UnrealizedHKD])
+  assert.ok(Math.abs((parsed.kpi[3] ?? 0) - totalRealized) < 1e-9)
+  assert.equal(parsed.dashboardMetrics.risk, Math.max(summary.MarkUSD! - summary.InitialStopUSD!, 0) * summary.NetQty! * 7.84)
+  assert.equal(parsed.dashboardMetrics.stopNav, parsed.dashboardMetrics.latest! - parsed.dashboardMetrics.risk!)
+  assert.equal(summary.PositionValueHKD, Math.abs(summary.NetQty!) * summary.MarkUSD! * 7.84)
+  assert.equal(summary["CurrentR:R"], summary.UpsideHKD! / summary.DownsideHKD!)
+  assert.deepEqual(parsed.dashboardMetrics.winRateWindows.map((window) => window.key), ["ytd", "threeMonths", "oneMonth"])
+  assert.deepEqual(parsed.dashboardMetrics.winRateWindows[0].series.map((point) => point.value), [100, 50])
+  assert.deepEqual(parsed.dashboardMetrics.winRateWindows[2].series.map((point) => point.value), [0])
+  assert.equal(parsed.dashboardMetrics.winRateWindows[0].series[0].key, "2026-10-10#1")
+  assert.deepEqual(parsed.period.slice(1).map((row) => row[0]), [
+    "已平仓笔数", "胜率", "平均盈利 HKD", "平均亏损 HKD", "平均收益率", "平均持仓天数", "Profit Factor", "平均 R Multiple",
+  ])
+  assert.deepEqual(parsed.period[1], ["已平仓笔数", 2, 2, 1])
 
   const metrics = validSnapshot().dashboardMetrics
   const empty = parseTradingSnapshot({

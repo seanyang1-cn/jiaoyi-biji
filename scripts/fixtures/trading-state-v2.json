@@ -4,10 +4,10 @@
   "kpi": [
     10000,
     1,
-    25,
-    -10
+    156.8,
+    47.04
   ],
-  "remainTotalR": 0.4,
+  "remainTotalR": 1.618764453254047,
   "positions": [
     [
       "DEMOA",
@@ -15,9 +15,9 @@
       10,
       100,
       102,
-      20,
+      156.8,
       "2026-11-15",
-      0.2
+      2
     ]
   ],
   "positionGroups": [
@@ -34,11 +34,11 @@
         "InitialStopUSD": 98,
         "MovingStopUSD": null,
         "TargetUSD": 110,
-        "CurrentR:R": 0.5,
-        "RemainRiskR": 0.5,
-        "DownsideHKD": 156.8,
-        "UpsideHKD": 784,
-        "PositionValueHKD": 7998.4,
+        "CurrentR:R": 2,
+        "RemainRiskR": 1.618764453254047,
+        "DownsideHKD": 313.6,
+        "UpsideHKD": 627.2,
+        "PositionValueHKD": 7996.8,
         "UnrealizedHKD": 156.8,
         "Unrealized%": 0.02,
         "RealizedHKD": 0,
@@ -70,8 +70,8 @@
       55,
       1,
       78.4,
-      "2026-11-01",
-      "2026-11-10",
+      "2026-10-01",
+      "2026-10-10",
       9,
       1,
       "DEMOA-001"
@@ -92,8 +92,8 @@
   ],
   "closedTimes": {
     "DEMOA-001": {
-      "entry": "2026-11-01T10:00:00+08:00",
-      "exit": "2026-11-10T11:00:00+08:00"
+      "entry": "2026-10-01T10:00:00+08:00",
+      "exit": "2026-10-10T11:00:00+08:00"
     },
     "DEMOA-002": {
       "entry": "2026-11-10T12:00:00+08:00",
@@ -118,64 +118,134 @@
       1
     ],
     [
-      "盈利",
-      1,
-      1,
+      "胜率",
+      0.5,
+      0.5,
       0
     ],
     [
-      "亏损",
-      1,
-      1,
-      1
+      "平均盈利 HKD",
+      78.4,
+      78.4,
+      0
     ],
     [
-      "账户净值",
-      10000,
-      10000,
-      10000
+      "平均亏损 HKD",
+      -31.36,
+      -31.36,
+      -31.36
+    ],
+    [
+      "平均收益率",
+      0.025,
+      0.025,
+      -0.05
+    ],
+    [
+      "平均持仓天数",
+      7,
+      7,
+      5
+    ],
+    [
+      "Profit Factor",
+      2.5,
+      2.5,
+      0
+    ],
+    [
+      "平均 R Multiple",
+      0,
+      0,
+      -1
     ]
   ],
   "dashboardMetrics": {
     "stopNavLabel": "全部止损后净值 HKD",
-    "stopNav": 9500,
+    "stopNav": 9686.4,
     "latest": 10000,
-    "risk": 100,
+    "risk": 313.6,
     "missing": [],
     "crossed": [],
     "wins": 1,
     "losses": 1,
     "flat": 0,
     "points": [
-      10000,
-      10078.4,
-      10047.04
+      100,
+      50
     ],
     "winRateWindows": [
       {
         "key": "ytd",
-        "label": "年内",
+        "label": "年内（YTD）",
         "startDate": "2026-01-01",
         "endDate": "2026-11-15",
         "wins": 1,
         "losses": 1,
         "flat": 0,
         "points": [
-          78.4,
-          -31.36
+          100,
+          50
         ],
         "series": [
           {
-            "key": "DEMOA-001",
-            "date": "2026-11-10",
+            "key": "2026-10-10#1",
+            "date": "2026-10-10",
             "order": 1,
-            "value": 78.4
+            "value": 100
           },
           {
-            "key": "DEMOA-002",
+            "key": "2026-11-15#2",
             "date": "2026-11-15",
             "order": 2,
-            "value": -31.36
+            "value": 50
+          }
+        ]
+      },
+      {
+        "key": "threeMonths",
+        "label": "近三个月",
+        "startDate": "2026-08-17",
+        "endDate": "2026-11-15",
+        "wins": 1,
+        "losses": 1,
+        "flat": 0,
+        "points": [
+          100,
+          50
+        ],
+        "series": [
+          {
+            "key": "2026-10-10#1",
+            "date": "2026-10-10",
+            "order": 1,
+            "value": 100
+          },
+          {
+            "key": "2026-11-15#2",
+            "date": "2026-11-15",
+            "order": 2,
+            "value": 50
+          }
+        ]
+      },
+      {
+        "key": "oneMonth",
+        "label": "近一个月",
+        "startDate": "2026-10-17",
+        "endDate": "2026-11-15",
+        "wins": 0,
+        "losses": 1,
+        "flat": 0,
+        "points": [
+          0
+        ],
+        "series": [
+          {
+            "key": "2026-11-15#2",
+            "date": "2026-11-15",
+            "order": 2,
+            "value": 0
           }
         ]
       }
@@ -254,6 +324,6 @@
     }
   },
   "riskRatio": 0.01,
-  "oneR": 100,
+  "oneR": 96.864,
   "changed": true
 }
