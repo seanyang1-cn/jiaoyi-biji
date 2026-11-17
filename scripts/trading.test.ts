@@ -281,6 +281,9 @@ test("fictional demo snapshot parses and empty-account latest null is supported"
   )
   const parsed = parseTradingSnapshot(demo)
   assert.equal(parsed.closed.length, 2)
+  assert.ok(demo.closed.every((row: [string, string, number, number, number, number, string, string, number, number, string]) =>
+    Math.abs(row[4] - row[5] / demo.closedInitialRisk[row[10]]) < 1e-9,
+  ))
   assert.equal(parsed.positions.length, 1)
   assert.equal(parsed.positionGroups?.[0]?.summary.Symbol, "DEMOA")
   assert.equal(parsed.positions[0][5], 156.8)
