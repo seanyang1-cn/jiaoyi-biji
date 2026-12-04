@@ -1,3 +1,4 @@
+import { TradingTableScroll } from "@/components/trading/table-scroll"
 import {
   Table,
   TableBody,
@@ -18,8 +19,8 @@ export function PeriodStatsTable({ period }: { period: TradingSnapshot["period"]
     )
   }
   return (
-    <div className="overflow-hidden rounded-lg border">
-      <Table className="min-w-[520px]">
+    <TradingTableScroll label="时段统计表格横向滚动区域">
+      <Table disableScroll className="min-w-[520px]">
         <TableHeader className="bg-muted">
           <TableRow>
             {headers.map((header, index) => (
@@ -42,6 +43,6 @@ export function PeriodStatsTable({ period }: { period: TradingSnapshot["period"]
           ))}
         </TableBody>
       </Table>
-    </div>
+    </TradingTableScroll>
   )
 }

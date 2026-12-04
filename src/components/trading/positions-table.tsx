@@ -2,6 +2,7 @@ import { ChevronDownIcon, ChevronRightIcon, PencilIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Pnl } from "@/components/trading/cells"
+import { TradingTableScroll } from "@/components/trading/table-scroll"
 import { Button } from "@/components/ui/button"
 import {
   Table,
@@ -74,8 +75,8 @@ function LegacyPositionsTable({ positions }: { positions: PositionRow[] }) {
       <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
         快照缺少完整持仓字段，请重新同步后再编辑。
       </p>
-      <div className="overflow-hidden rounded-lg border">
-        <Table className="min-w-[820px]">
+      <TradingTableScroll label="持仓表格（兼容字段）横向滚动区域">
+        <Table disableScroll className="min-w-[820px]">
           <TableHeader className="bg-muted">
             <TableRow>
               {["标的", "方向", "净数量", "成本 USD", "现价 USD", "未实现 HKD", "进场日期", "持仓天数"].map((header, index) => (
@@ -100,7 +101,7 @@ function LegacyPositionsTable({ positions }: { positions: PositionRow[] }) {
             ))}
           </TableBody>
         </Table>
-      </div>
+      </TradingTableScroll>
     </div>
   )
 }
@@ -133,8 +134,8 @@ export function PositionsTable({
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">共 {positionGroups.length} 笔</p>
-      <div className="overflow-hidden rounded-lg border">
-        <Table className="min-w-[2380px]">
+      <TradingTableScroll label="当前持仓表格横向滚动区域">
+        <Table disableScroll className="min-w-[2380px]">
           <TableHeader className="bg-muted">
             <TableRow>
               {POSITION_SUMMARY_FIELDS.map((field, index) => (
@@ -166,7 +167,7 @@ export function PositionsTable({
             })}
           </TableBody>
         </Table>
-      </div>
+      </TradingTableScroll>
     </div>
   )
 }
@@ -232,7 +233,7 @@ function FragmentRows({
           <TableCell colSpan={POSITION_SUMMARY_FIELDS.length + (canEdit ? 1 : 0)} className="bg-muted/30 p-0">
             <div className="px-4 py-3">
               {group.details.length ? (
-                <Table className="min-w-[720px] bg-background">
+                <Table disableScroll className="min-w-[720px] bg-background">
                   <TableHeader>
                     <TableRow>
                       {["日期", "买卖方向", "动作", "时间", "数量", "成交价", "已实现 HKD", "备注"].map((header) => (

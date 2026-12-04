@@ -128,7 +128,7 @@ export function SnapshotFooter({ exportedAt, live, revision }: { exportedAt: str
       title={`Asia/Shanghai · ${exportedAt}`}
       aria-label={`更新于 ${short}（Asia/Shanghai）`}
     >
-      {live ? `数据：网站数据库 · 版本 ${revision ?? 0} · 更新于 ${short}` : "只读快照（本机服务未运行）"}
+      {live ? `数据库 · 版本 ${revision ?? 0} · 更新于 ${short}` : "演示数据 · 只读"}
     </p>
   )
 }

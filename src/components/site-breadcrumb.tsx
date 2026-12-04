@@ -1,69 +1,79 @@
-import { useLocation } from "react-router-dom"
+import { Fragment } from "react"
+import { Link, useLocation } from "react-router-dom"
 
 import {
   Breadcrumb,
   BreadcrumbItem,
+  BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import { getNoteByPath } from "@/data/notes"
+import {
+  DEFAULT_SECTION_TAB,
+  SECTION_TABS,
+  getNoteByPath,
+  normalizePathname,
+} from "@/data/notes"
 import { getReviewMeta } from "@/data/trading-reviews/registry"
 
-const tradingTitles: Record<string, string | null> = {
-  "/trading": null,
-  "/trading/reviews": "个人复盘",
-}
+type Crumb = { label: string; to?: string }
 
-function getTradingCrumb(pathname: string) {
-  if (pathname in tradingTitles) {
-    return { section: "我的交易", title: tradingTitles[pathname] ?? "交易概览" }
+function crumbsFor(pathname: string): Crumb[] {
+  const normalized = normalizePathname(pathname)
+  if (normalized.startsWith("/trading/reviews/")) {
+    const key = decodeURIComponent(normalized.slice("/trading/reviews/".length))
+    const review = getReviewMeta(key)
+    return [
+      { label: "交易复盘", to: "/trading/reviews" },
+      { label: review ? review.title : "未找到复盘" },
+    ]
   }
-  if (pathname.startsWith("/trading/reviews/")) {
-    const review = getReviewMeta(decodeURIComponent(pathname.slice("/trading/reviews/".length)))
-    return {
-      section: "个人复盘",
-      title: review ? review.title : "未找到复盘",
-    }
+
+  const note = getNoteByPath(normalized)
+  if (note) {
+    const tab = SECTION_TABS.find((item) => item.section === note.section) ?? DEFAULT_SECTION_TAB
+    return [
+      { label: "交易笔记", to: "/notes" },
+      { label: tab.label, to: tab.path },
+      { label: note.title },
+    ]
   }
-  return null
+
+  return []
 }
 
 export function SiteBreadcrumb() {
   const { pathname } = useLocation()
-  const tradingCrumb = getTradingCrumb(pathname)
-  const note = tradingCrumb ? null : getNoteByPath(pathname)
+  const crumbs = crumbsFor(pathname)
 
-  if (!tradingCrumb && !note) {
-    return (
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbPage>首页</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-    )
-  }
-
-  const crumb = tradingCrumb ?? { section: note!.section, title: note!.title }
-  const showSection = pathname !== "/trading"
+  if (!crumbs.length) return null
 
   return (
-    <Breadcrumb>
-      <BreadcrumbList>
-        {showSection ? (
-          <>
-            <BreadcrumbItem className="hidden md:block">
-              <span className="text-muted-foreground">{crumb.section}</span>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator className="hidden md:block" />
-          </>
-        ) : null}
-        <BreadcrumbItem>
-          <BreadcrumbPage>{crumb.title}</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+    <div className="shrink-0 border-b bg-background px-4 py-2 md:px-6">
+      <Breadcrumb className="min-w-0">
+        <BreadcrumbList className="flex-nowrap overflow-hidden">
+          {crumbs.map((crumb, index) => {
+            const isLast = index === crumbs.length - 1
+            return (
+              <Fragment key={`${crumb.label}-${index}`}>
+                {index > 0 ? <BreadcrumbSeparator className="shrink-0" /> : null}
+                <BreadcrumbItem className={isLast ? "min-w-0 flex-1" : "shrink-0"}>
+                  {crumb.to && !isLast ? (
+                    <BreadcrumbLink asChild>
+                      <Link to={crumb.to}>{crumb.label}</Link>
+                    </BreadcrumbLink>
+                  ) : (
+                    <BreadcrumbPage className="block truncate">
+                      {crumb.label}
+                    </BreadcrumbPage>
+                  )}
+                </BreadcrumbItem>
+              </Fragment>
+            )
+          })}
+        </BreadcrumbList>
+      </Breadcrumb>
+    </div>
   )
 }

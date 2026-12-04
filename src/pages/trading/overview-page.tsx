@@ -107,22 +107,16 @@ function TradingOverviewContent({ snapshot, live }: { snapshot: TradingState; li
   return (
     <>
       <div className="trading-scope @container/main flex flex-col gap-4 md:gap-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={reload} disabled={saving}>
-              <RefreshCwIcon />
-              刷新数据
-            </Button>
-            <Button type="button" variant="outline" size="sm" onClick={() => setRiskOpen(true)} disabled={readOnly}>
-              <SlidersHorizontalIcon />
-              风险比例 {snapshot.riskRatio ? `${Number((snapshot.riskRatio * 100).toFixed(2))}%` : "—"}
-            </Button>
-            {readOnly ? (
-              <span className="rounded-lg border border-border bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
-                演示数据（只读快照）：本机服务未运行，编辑与导入已禁用
-              </span>
-            ) : null}
-          </div>
+        <h1 className="sr-only">交易概览</h1>
+        <div className="flex flex-wrap items-start justify-end gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={reload} disabled={saving}>
+            <RefreshCwIcon />
+            刷新数据
+          </Button>
+          <Button type="button" variant="outline" size="sm" onClick={() => setRiskOpen(true)} disabled={readOnly}>
+            <SlidersHorizontalIcon />
+            风险比例 {snapshot.riskRatio ? `${Number((snapshot.riskRatio * 100).toFixed(2))}%` : "—"}
+          </Button>
           <ImportReportsButton
             revision={revision}
             readOnly={readOnly || saving}
@@ -133,12 +127,14 @@ function TradingOverviewContent({ snapshot, live }: { snapshot: TradingState; li
         <SectionCards snapshot={snapshot} />
         <ChartAreaInteractive windows={snapshot.dashboardMetrics.winRateWindows} />
         <Tabs value={tab} onValueChange={changeTab} className="gap-4">
-          <TabsList className="w-fit">
-            <TabsTrigger value="positions">当前持仓</TabsTrigger>
-            <TabsTrigger value="closed">全部已平仓</TabsTrigger>
-            <TabsTrigger value="stats">时段统计</TabsTrigger>
-            <TabsTrigger value="plans">交易计划</TabsTrigger>
-          </TabsList>
+          <div className="w-full overflow-x-auto">
+            <TabsList className="w-fit">
+              <TabsTrigger value="positions">当前持仓</TabsTrigger>
+              <TabsTrigger value="closed">全部已平仓</TabsTrigger>
+              <TabsTrigger value="stats">时段统计</TabsTrigger>
+              <TabsTrigger value="plans">交易计划</TabsTrigger>
+            </TabsList>
+          </div>
           <TabsContent value="positions" forceMount className="data-[state=inactive]:hidden">
             <PositionsTable
               positionGroups={snapshot.positionGroups}

@@ -8,9 +8,12 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:trading": "node --test scripts/trading.test.ts"
+    "test:trading": "node --test scripts/*.test.ts"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.16",
+    "@heroicons/react": "^2.2.0",
+    "@stylexjs/stylex": "^0.19.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",

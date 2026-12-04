@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 
 import { Pnl, ReviewCell, SymbolCell, TradeDate } from "@/components/trading/cells"
+import { TradingTableScroll } from "@/components/trading/table-scroll"
 import { Button } from "@/components/ui/button"
 import {
   Table,
@@ -164,8 +165,8 @@ export function ClosedDataTable({
 
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <div className="overflow-hidden rounded-lg border">
-        <Table className="min-w-[1080px]">
+      <TradingTableScroll label="全部已平仓表格横向滚动区域">
+        <Table disableScroll className="min-w-[1080px]">
           <TableHeader className="bg-muted">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -199,7 +200,7 @@ export function ClosedDataTable({
             )}
           </TableBody>
         </Table>
-      </div>
+      </TradingTableScroll>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm text-muted-foreground">
           共 {table.getFilteredRowModel().rows.length} 笔 · 每页 {PAGE_SIZE} 笔

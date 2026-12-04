@@ -48,7 +48,7 @@ export const months: MonthArchive[] = [
   {
     id: "2026-11",
     label: "2026年11月",
-    path: "/",
+    path: "/notes/2026-11",
     hero: {
       kicker: "2026年11月",
       title: "这一笔反弹，从假说到确认",
@@ -260,7 +260,7 @@ export const months: MonthArchive[] = [
   {
     id: "2026-10",
     label: "2026年10月",
-    path: "/2026-10",
+    path: "/notes/2026-10",
     hero: {
       kicker: "2026年10月",
       title: "确认了再买",
@@ -638,7 +638,7 @@ export const months: MonthArchive[] = [
   {
     id: "2026-09",
     label: "2026年9月",
-    path: "/2026-09",
+    path: "/notes/2026-09",
     hero: {
       kicker: "2026年9月",
       title: "没有方向时，少做",
@@ -950,7 +950,7 @@ export const months: MonthArchive[] = [
   {
     id: "2026-08",
     label: "2026年8月",
-    path: "/2026-08",
+    path: "/notes/2026-08",
     hero: {
       kicker: "2026年8月",
       title: "紧凑整理后的突破",
@@ -1413,7 +1413,7 @@ export const months: MonthArchive[] = [
   {
     id: "2026-07",
     label: "2026年7月",
-    path: "/2026-07",
+    path: "/notes/2026-07",
     hero: {
       kicker: "2026年7月",
       title: "走势变了，先算上下空间",
@@ -1883,7 +1883,7 @@ export const months: MonthArchive[] = [
   {
     id: "2026-06",
     label: "2026年6月",
-    path: "/2026-06",
+    path: "/notes/2026-06",
     hero: {
       kicker: "2026年6月",
       title: "大跌那天，先分清轮动还是避险",
@@ -2631,7 +2631,7 @@ export const months: MonthArchive[] = [
   {
     id: "2026-02",
     label: "2026年2月",
-    path: "/2026-02",
+    path: "/notes/2026-02",
     hero: {
       kicker: "2026年2月",
       title: "看紧头尾两小时，钱赚不完",
@@ -2788,23 +2788,53 @@ export const months: MonthArchive[] = [
 
 export const currentMonth = months[0]
 
+export const NOTES_INDEX_PATH = "/notes"
+
+export function monthPath(id: string) {
+  return `${NOTES_INDEX_PATH}/${id}`
+}
+
+export function latestMonthPath() {
+  return currentMonth.path
+}
+
 export const allNotes: Note[] = months.flatMap((month) => month.notes)
 
 export function getMonthById(id: string) {
   return months.find((month) => month.id === id)
 }
 
+export function normalizePathname(pathname: string) {
+  const trimmed = pathname.replace(/\/+$/, "")
+  return trimmed || "/"
+}
+
 export function getMonthByPath(pathname: string) {
-  const exact = months.find((month) => month.path === pathname)
+  const normalized = normalizePathname(pathname)
+  const exact = months.find((month) => month.path === normalized)
   if (exact) return exact
+  // Legacy month aliases such as /2026-10 still resolve while redirecting.
+  const legacy = /^\/(\d{4}-\d{2})$/.exec(normalized)
+  if (legacy) {
+    const byLegacy = months.find((month) => month.id === legacy[1])
+    if (byLegacy) return byLegacy
+  }
   const noteMonth = months.find((month) =>
-    month.notes.some((note) => note.path === pathname),
+    month.notes.some((note) => note.path === normalized),
   )
   return noteMonth ?? months[0]
 }
 
+export function isNotesPath(pathname: string) {
+  const normalized = normalizePathname(pathname)
+  return normalized === NOTES_INDEX_PATH
+    || normalized.startsWith(`${NOTES_INDEX_PATH}/`)
+    || Boolean(getNoteByPath(normalized))
+}
+
 export function getNoteByPath(path: string) {
-  return allNotes.find((note) => note.path === path)
+  const normalized = normalizePathname(path)
+  return allNotes.find((note) => note.path === normalized)
 }
 
 export function getFeaturedNote(month: MonthArchive = currentMonth) {
@@ -2817,6 +2847,11 @@ export function getMindsetNotes(month: MonthArchive = currentMonth) {
 
 export function getProcessNotes(month: MonthArchive = currentMonth) {
   return month.notes.filter((note) => note.section === "思考过程")
+}
+
+export function getSectionNotes(month: MonthArchive, section: NoteSection) {
+  const featured = getFeaturedNote(month)
+  return month.notes.filter((note) => note.section === section && note !== featured)
 }
 
 export type NavItem = {
@@ -2834,7 +2869,7 @@ export function getNav(month: MonthArchive = currentMonth): NavGroup[] {
   const groups: NavGroup[] = [
     {
       title: "本月概览",
-      items: [{ title: "首页", path: month.path, id: "home" }],
+      items: [{ title: "本月文章", path: month.path, id: "month-home" }],
     },
     {
       title: "Case Study",
@@ -2866,26 +2901,11 @@ export function getNav(month: MonthArchive = currentMonth): NavGroup[] {
           id: note.path,
         })),
     },
-    {
-      title: "归档",
-      items: months.map((item) => ({
-        title: item.label,
-        path: item.path,
-        id: `archive-${item.id}`,
-      })),
-    },
   ]
   return groups.filter((group) => group.items.length > 0)
 }
 
-export function isNavItemActive(
-  item: NavItem,
-  pathname: string,
-  groupTitle: string,
-) {
-  if (groupTitle === "归档") {
-    return false
-  }
+export function isNavItemActive(item: NavItem, pathname: string) {
   return pathname === item.path
 }
 
@@ -2893,4 +2913,85 @@ export function searchNotes(query: string) {
   const q = query.trim().toLowerCase()
   if (!q) return allNotes
   return allNotes.filter((note) => note.title.toLowerCase().includes(q))
+}
+
+// ===== Inbox 双栏布局 =====
+
+export type SectionTab = {
+  id: "case-study" | "process" | "mindset"
+  section: NoteSection
+  label: string
+  path: string
+}
+
+export const SECTION_TABS: SectionTab[] = [
+  { id: "case-study", section: "Case Study", label: "Case Study", path: "/notes/case-study" },
+  { id: "process", section: "思考过程", label: "思考过程", path: "/notes/process" },
+  { id: "mindset", section: "心态", label: "心态", path: "/notes/mindset" },
+]
+
+export const DEFAULT_SECTION_TAB = SECTION_TABS[0]
+
+export function sectionTabById(id: string): SectionTab | null {
+  return SECTION_TABS.find((tab) => tab.id === id) ?? null
+}
+
+export function sectionTabByPath(pathname: string): SectionTab | null {
+  const normalized = normalizePathname(pathname)
+  return SECTION_TABS.find((tab) => tab.path === normalized) ?? null
+}
+
+function monthIdFromPath(pathname: string): string | null {
+  const match = /(?:^\/notes\/|^\/)(\d{4}-\d{2})$/.exec(normalizePathname(pathname))
+  return match ? match[1] : null
+}
+
+export function getMonthIdFromPath(pathname: string): string | null {
+  return monthIdFromPath(pathname)
+}
+
+/** 该月最新一篇文章（按月内现有顺序，最后写入的最新的通常在最前）。 */
+export function latestMonthNotePath(pathname: string): string | null {
+  const id = monthIdFromPath(pathname)
+  const month = id ? getMonthById(id) : null
+  if (!month || month.notes.length === 0) return null
+  return [...month.notes].sort((a, b) => b.date.localeCompare(a.date))[0].path
+}
+
+/**
+ * 跨月份的栏目文章列表：按日期倒序，同日保持源数据顺序；
+ * 同一篇文章在多个月份归档时只出现一次（保留最新月份的记录）。
+ */
+const SECTION_NOTE_CACHE = new Map<NoteSection, Note[]>()
+
+export function sectionNotes(section: NoteSection): Note[] {
+  const cached = SECTION_NOTE_CACHE.get(section)
+  if (cached) return cached
+  const indexed = allNotes.map((note, index) => ({ note, index }))
+  indexed.sort((left, right) =>
+    right.note.date.localeCompare(left.note.date) || left.index - right.index)
+  const seen = new Set<string>()
+  const result = indexed
+    .map(({ note }) => note)
+    .filter((note) => note.section === section)
+    .filter((note) => {
+      if (seen.has(note.path)) return false
+      seen.add(note.path)
+      return true
+    })
+  SECTION_NOTE_CACHE.set(section, result)
+  return result
+}
+
+export function notesInSection(section: NoteSection): number {
+  return sectionNotes(section).length
+}
+
+export function latestSectionNote(section: NoteSection): Note | null {
+  return sectionNotes(section)[0] ?? null
+}
+
+export function sectionOfNote(note: Note | null): SectionTab | null {
+  if (!note) return null
+  return SECTION_TABS.find((tab) => tab.section === note.section) ?? null
 }

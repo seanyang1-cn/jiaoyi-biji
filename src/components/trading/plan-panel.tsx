@@ -315,7 +315,7 @@ export function PlanPanel({
         </Button>
       </div>
       {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
-      <div className="overflow-hidden rounded-lg border">
+      <div className="overflow-x-auto rounded-lg border">
         <Table className="min-w-[1360px]">
           <TableHeader className="bg-muted">
             <TableRow>

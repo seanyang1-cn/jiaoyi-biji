@@ -138,43 +138,169 @@
 
 @layer components {
   .trading-scope .is-profit {
-    color: #9ac8a7;
+    color: #2b7745;
   }
   .trading-scope .is-loss {
-    color: #e4a2a2;
+    color: #ad3533;
   }
   .trading-scope .is-zero {
     color: var(--muted-foreground);
   }
 
+  .reading-prose {
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .reading-prose p {
+    margin: 0;
+  }
+  .reading-prose p + p {
+    margin-top: 1rem;
+  }
+  .reading-prose ul,
+  .reading-prose ol {
+    margin: 1rem 0;
+    padding-left: 1.35rem;
+    list-style: disc;
+  }
+  .reading-prose ol {
+    list-style: decimal;
+  }
+  .reading-prose li + li {
+    margin-top: 0.5rem;
+  }
+  .reading-prose :is(ul, ol) + p,
+  .reading-prose figure + p {
+    margin-top: 1rem;
+  }
+  .reading-prose h3 + :is(ul, ol) {
+    margin-top: 0.5rem;
+  }
+  .reading-prose h2 {
+    margin: 2rem 0 1rem;
+    scroll-margin-top: 5.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+  }
+  .reading-prose h3 {
+    margin: 1rem 0 0.5rem;
+    scroll-margin-top: 5.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+  }
+  .reading-prose figure {
+    margin: 1.5rem 0;
+  }
+  .reading-prose figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+  .reading-prose img {
+    max-width: 100%;
+    height: auto;
+  }
+  .reading-prose a {
+    overflow-wrap: anywhere;
+  }
+  .reading-prose .reading-kicker,
+  .reading-kicker {
+    margin: 0 0 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+  }
+  .reading-title,
+  .trading-review .article-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.625rem;
+    font-weight: 400;
+    line-height: 3.25rem;
+  }
+  .reading-prose .reading-meta,
+  .reading-meta {
+    margin: 0 0 2rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+  .reading-list-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 2rem;
+  }
+  .reading-list-meta {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+  .reading-list-item-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+  }
+  .reading-list-summary {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .reading-callout {
+    margin: 0 0 2rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--muted);
+  }
+  .reading-callout .reading-callout-label {
+    margin: 0 0 0.75rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+  }
+  .reading-callout > p + p {
+    margin-top: 0;
+  }
+
   .trading-review {
     min-width: 0;
-    line-height: 1.75;
   }
-  .trading-review .article-header h1 {
-    margin-bottom: 1rem;
-    font-size: 2rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+  .trading-review .trade-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem 1.5rem;
+    margin: 0;
   }
-  .trading-review .trade-meta,
+  .trading-review .trade-meta > div {
+    min-width: 0;
+  }
   .trading-review .pnl-strip {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem 1.5rem;
     margin: 0;
   }
-  .trading-review .trade-meta > div,
   .trading-review .pnl-strip > div {
     min-width: 7.5rem;
   }
+  .trading-review .pnl-strip + p {
+    margin-top: 1rem;
+  }
   .trading-review dt {
     color: var(--muted-foreground);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
   }
   .trading-review dd {
     margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    overflow-wrap: anywhere;
   }
   .trading-review .episode-key {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -182,61 +308,21 @@
   }
   .trading-review .article-section {
     min-width: 0;
-    padding: 1.75rem 0;
-    border-top: 1px solid var(--border);
   }
   .trading-review .article-section:first-of-type {
-    margin-top: 1.75rem;
-  }
-  .trading-review h2 {
-    margin-bottom: 1rem;
-    scroll-margin-top: 6.5rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-  }
-  .trading-review h3 {
-    margin: 1.75rem 0 0.65rem;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.4;
+    margin-top: 0;
   }
   .trading-review .article-section > h3:first-child,
   .trading-review .prose > h3:first-child {
     margin-top: 0;
   }
-  .trading-review p,
-  .trading-review li {
-    line-height: 1.75;
-  }
-  .trading-review p + p {
-    margin-top: 1rem;
-  }
-  .trading-review ul,
-  .trading-review ol {
-    margin: 0.75rem 0;
-    padding-left: 1.35rem;
-    list-style: disc;
-  }
-  .trading-review ol {
-    list-style: decimal;
-  }
-  .trading-review li + li {
-    margin-top: 0.4rem;
-  }
   .trading-review a {
     text-decoration: underline;
     text-underline-offset: 3px;
-    overflow-wrap: anywhere;
   }
   .trading-review .prose {
     min-width: 0;
-    max-width: 68ch;
-    overflow-wrap: anywhere;
-  }
-  .trading-review figure {
-    margin: 1.5rem 0;
+    overflow-wrap: break-word;
   }
   .trading-review figure img {
     display: block;
@@ -245,22 +331,19 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }
-  .trading-review figcaption,
   .trading-review .muted,
   .trading-review .byline {
     color: var(--muted-foreground);
-    font-size: 0.875rem;
-  }
-  .trading-review figcaption {
-    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
   }
   .trading-review .byline {
     margin-bottom: 1.5rem;
   }
   .trading-review .amount {
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-size: 1.5rem;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 2rem;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
@@ -275,14 +358,99 @@
   }
   .trading-review .sources {
     margin-top: 2rem;
-    font-size: 0.875rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
   }
   .trading-review .sources ul {
     padding-left: 1.25rem;
   }
-  @media (min-width: 1024px) {
-    .trading-review .analysis-grid {
-      grid-template-columns: 1fr 1fr;
+
+  /* Astryx Layout 的内容槽没有 min-width:0，表格等宽内容会撑破外层布局；
+     通过 :has 定位包住正文滚动容器的那个 flex 子项并放开收缩。 */
+  .astryx-scope div:has(> [data-article-scroll]) {
+    min-width: 0;
+  }
+  main:has(.astryx-scope) {
+    min-width: 0;
+  }
+
+  /* Astryx Inbox 列表行：可悬停设备使用 --color-overlay-hover，选中行统一为中性浅灰 #E5E7EB。 */
+  .inbox-row {
+    transition: background-color var(--duration-fast, 175ms) var(--ease-standard, cubic-bezier(0.24, 1, 0.4, 1));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .inbox-row:not([data-selected="true"]):hover {
+      background-color: var(--color-overlay-hover);
+    }
+    .inbox-row-bookmark[aria-pressed="false"],
+    .inbox-row-bookmark:not([aria-pressed]) {
+      opacity: 0;
+    }
+    .inbox-row:hover .inbox-row-bookmark[aria-pressed="false"],
+    .inbox-row:focus-within .inbox-row-bookmark[aria-pressed="false"],
+    .inbox-row:hover .inbox-row-bookmark:not([aria-pressed]),
+    .inbox-row:focus-within .inbox-row-bookmark:not([aria-pressed]) {
+      opacity: 1;
+    }
+  }
+  .inbox-row[data-selected="true"] {
+    background-color: #E5E7EB;
+  }
+  .inbox-row[data-selected="true"] .reading-list-meta,
+  .inbox-row[data-selected="true"] .reading-list-summary {
+    color: #4B5563;
+  }
+  .inbox-row-bookmark {
+    transition: opacity var(--duration-fast, 175ms) var(--ease-standard, cubic-bezier(0.24, 1, 0.4, 1));
+  }
+
+  /* 复盘展示层的 Astryx 表格：盈亏数值、属性长值换行、成交明细。 */
+  .review-pnl-value {
+    display: inline-block;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .review-meta-value {
+    display: inline-block;
+    overflow-wrap: anywhere;
+  }
+  .review-fills h2 {
+    margin: 2rem 0 1rem;
+  }
+  .review-fill-time {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 768px) {
+    .trading-review .trade-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767px) {
+    .reading-prose {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+    .reading-prose h3 {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+    .reading-title,
+    .trading-review .article-header h1 {
+      font-size: 1.75rem;
+      line-height: 2.25rem;
+    }
+    .trading-review dd {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .trading-review .trade-meta {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }
